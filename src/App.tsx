@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useNotesStore } from './stores/notesStore';
 import { useCategoriesStore } from './stores/categoriesStore';
 import { useTasksStore } from './stores/tasksStore';
-import type { Note, Task } from './types';
+import type { Note } from './types';
 import { Sidebar } from './components/Sidebar';
 import { NoteList } from './components/NoteList';
 import { NoteEditor } from './components/NoteEditor';
@@ -30,17 +30,14 @@ function App() {
   const notes = useNotesStore((s) => s.notes);
   const archivedNotes = notes.filter((n) => n.archived);
 
-  const [tasks] = useState<Task[]>(() => {
+  useEffect(() => {
     try {
       const item = localStorage.getItem('sp-tasks');
-      return item ? JSON.parse(item) : [];
+      const initialTasks = item ? JSON.parse(item) : [];
+      useTasksStore.setState({ tasks: initialTasks });
     } catch {
-      return [];
+      useTasksStore.setState({ tasks: [] });
     }
-  });
-
-  useEffect(() => {
-    useTasksStore.setState({ tasks });
   }, []);
 
   useEffect(() => {
