@@ -92,7 +92,7 @@ export function TaskList({ noteId }: TaskListProps) {
 
       {completedTasks.length > 0 && (
         <div className={styles.completedHeader}>
-          <span className={styles.completedLabel}>ConcluÃ­das ({completedTasks.length})</span>
+          <span className={styles.completedLabel}>Concluídas ({completedTasks.length})</span>
         </div>
       )}
 
