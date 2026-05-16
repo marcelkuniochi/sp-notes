@@ -19,6 +19,15 @@ export function TaskList({ noteId }: TaskListProps) {
   const [newTitle, setNewTitle] = useState('');
   const [error, setError] = useState('');
 
+  const activeTasks = tasks.filter((t) => !t.completed);
+  const completedTasks = tasks.filter((t) => t.completed);
+
+  const resetForm = () => {
+    setShowAdd(false);
+    setNewTitle('');
+    setError('');
+  };
+
   const handleAdd = () => {
     if (!newTitle.trim()) {
       setError('O nome da tarefa é obrigatório');
@@ -36,9 +45,7 @@ export function TaskList({ noteId }: TaskListProps) {
       updatedAt: now,
     };
     useTasksStore.getState().addTask(task);
-    setNewTitle('');
-    setShowAdd(false);
-    setError('');
+    resetForm();
   };
 
   const handleToggle = (id: string) => {
@@ -52,9 +59,6 @@ export function TaskList({ noteId }: TaskListProps) {
   const handleDelete = (id: string) => {
     useTasksStore.getState().deleteTask(id);
   };
-
-  const activeTasks = tasks.filter((t) => !t.completed);
-  const completedTasks = tasks.filter((t) => t.completed);
 
   return (
     <div className={styles.container}>
@@ -86,6 +90,12 @@ export function TaskList({ noteId }: TaskListProps) {
         />
       ))}
 
+      {completedTasks.length > 0 && (
+        <div className={styles.completedHeader}>
+          <span className={styles.completedLabel}>ConcluÃ­das ({completedTasks.length})</span>
+        </div>
+      )}
+
       {completedTasks.map((task) => (
         <TaskRow
           key={task.id}
@@ -110,22 +120,14 @@ export function TaskList({ noteId }: TaskListProps) {
             autoFocus
             onKeyDown={(e) => {
               if (e.key === 'Enter') handleAdd();
-              if (e.key === 'Escape') {
-                setShowAdd(false);
-                setNewTitle('');
-                setError('');
-              }
+              if (e.key === 'Escape') resetForm();
             }}
           />
           {error && <span className={styles.error}>{error}</span>}
           <div className={styles.addActions}>
             <button
               className={styles.cancelBtn}
-              onClick={() => {
-                setShowAdd(false);
-                setNewTitle('');
-                setError('');
-              }}
+              onClick={resetForm}
             >
               Cancelar
             </button>

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { TaskList } from './TaskList';
 import { useTasksStore } from '../stores/tasksStore';
@@ -37,6 +37,22 @@ describe('TaskList', () => {
     render(<TaskList noteId="note-1" />);
     expect(screen.getByDisplayValue('Task one')).toBeTruthy();
     expect(screen.getByDisplayValue('Task two')).toBeTruthy();
+  });
+
+  it('excludes tasks from other notes', () => {
+    const otherNoteTask: Task = {
+      id: '3',
+      noteId: 'note-2',
+      title: 'Other note task',
+      completed: false,
+      priority: 'medium',
+      dueDate: null,
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    };
+    useTasksStore.setState({ tasks: [...mockTasks, otherNoteTask] });
+    render(<TaskList noteId="note-1" />);
+    expect(screen.queryByDisplayValue('Other note task')).toBeNull();
   });
 
   it('shows empty message when no tasks', () => {
