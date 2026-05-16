@@ -8,6 +8,7 @@ import { NoteList } from './components/NoteList';
 import { NoteEditor } from './components/NoteEditor';
 import { CategoryManager } from './components/CategoryManager';
 import { ArchiveView } from './components/ArchiveView';
+import { ThemeToggle } from './components/ThemeToggle';
 import styles from './App.module.css';
 
 type View = 'main' | 'archive';
@@ -110,6 +111,7 @@ function App() {
           onChange={(e) => setSearchQuery(e.target.value)}
           className={styles.searchInput}
         />
+        <ThemeToggle />
       </header>
       <div className={styles.layout}>
         {view === 'main' && (
