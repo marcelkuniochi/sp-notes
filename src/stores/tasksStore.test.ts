@@ -26,7 +26,9 @@ describe('tasksStore', () => {
   it('adds a task', () => {
     const task = createTask();
     useTasksStore.getState().addTask(task);
-    expect(useTasksStore.getState().tasks.length).toBe(1);
+    const state = useTasksStore.getState();
+    expect(state.tasks.length).toBe(1);
+    expect(state.tasks[0]).toEqual(task);
   });
 
   it('updates a task', () => {
@@ -64,9 +66,11 @@ describe('tasksStore', () => {
     const overdue = createTask({ id: '1', dueDate: '2020-01-01T00:00:00.000Z' });
     const future = createTask({ id: '2', dueDate: '2099-01-01T00:00:00.000Z' });
     const noDate = createTask({ id: '3', dueDate: null });
+    const completedOverdue = createTask({ id: '4', dueDate: '2020-01-01T00:00:00.000Z', completed: true });
     useTasksStore.getState().addTask(overdue);
     useTasksStore.getState().addTask(future);
     useTasksStore.getState().addTask(noDate);
+    useTasksStore.getState().addTask(completedOverdue);
     const result = useTasksStore.getState().getOverdue();
     expect(result.length).toBe(1);
     expect(result[0].id).toBe('1');
