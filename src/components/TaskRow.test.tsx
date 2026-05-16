@@ -38,7 +38,7 @@ describe('TaskRow', () => {
       />
     );
     const title = screen.getByDisplayValue('Test task');
-    expect(title.className).toMatch(/completed/);
+    expect((title as HTMLInputElement).classList.toString()).toMatch(/completed/);
   });
 
   it('calls onToggle when checkbox is clicked', () => {
@@ -67,5 +67,76 @@ describe('TaskRow', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /excluir/i }));
     expect(onDelete).toHaveBeenCalledWith('1');
+  });
+
+  it('calls onUpdate with title when title input changes', () => {
+    const onUpdate = vi.fn();
+    render(
+      <TaskRow
+        task={mockTask}
+        onToggle={() => {}}
+        onUpdate={onUpdate}
+        onDelete={() => {}}
+      />
+    );
+    const titleInput = screen.getByDisplayValue('Test task');
+    fireEvent.change(titleInput, { target: { value: 'New title' } });
+    expect(onUpdate).toHaveBeenCalledWith('1', { title: 'New title' });
+  });
+
+  it('calls onUpdate with priority when select changes', () => {
+    const onUpdate = vi.fn();
+    render(
+      <TaskRow
+        task={mockTask}
+        onToggle={() => {}}
+        onUpdate={onUpdate}
+        onDelete={() => {}}
+      />
+    );
+    const select = screen.getByRole('combobox');
+    fireEvent.change(select, { target: { value: 'high' } });
+    expect(onUpdate).toHaveBeenCalledWith('1', { priority: 'high' });
+  });
+
+  it('calls onUpdate with dueDate when date input changes', () => {
+    const onUpdate = vi.fn();
+    const { container } = render(
+      <TaskRow
+        task={mockTask}
+        onToggle={() => {}}
+        onUpdate={onUpdate}
+        onDelete={() => {}}
+      />
+    );
+    const dateInput = container.querySelector('input[type="date"]');
+    fireEvent.change(dateInput!, { target: { value: '2026-06-01' } });
+    expect(onUpdate).toHaveBeenCalledWith('1', { dueDate: '2026-06-01' });
+  });
+
+  it('shows overdue badge for incomplete task with past due date', () => {
+    const overdueTask = { ...mockTask, dueDate: '2020-01-01T00:00:00.000Z' };
+    render(
+      <TaskRow
+        task={overdueTask}
+        onToggle={() => {}}
+        onUpdate={() => {}}
+        onDelete={() => {}}
+      />
+    );
+    expect(screen.getByText('Atrasada')).toBeTruthy();
+  });
+
+  it('does not show overdue badge for completed task with past due date', () => {
+    const completedOverdue = { ...mockTask, dueDate: '2020-01-01T00:00:00.000Z', completed: true };
+    render(
+      <TaskRow
+        task={completedOverdue}
+        onToggle={() => {}}
+        onUpdate={() => {}}
+        onDelete={() => {}}
+      />
+    );
+    expect(screen.queryByText('Atrasada')).toBeNull();
   });
 });
