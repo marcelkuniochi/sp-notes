@@ -1,0 +1,147 @@
+<h2>Como integrar lista de tarefas ao SP Notes?</h2>
+<p class="subtitle">Clique na abordagem que mais faz sentido para você</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">A — Aba separada</div>
+    <div class="mockup-body" style="padding:0;overflow:hidden;">
+      <div style="display:flex;border-bottom:1px solid #e0e0e0;background:#fff;">
+        <div style="padding:8px 16px;font-size:13px;color:#4a4aff;border-bottom:2px solid #4a4aff;background:#e8e8ff;">Notas</div>
+        <div style="padding:8px 16px;font-size:13px;color:#666;">Tarefas</div>
+        <div style="padding:8px 16px;font-size:13px;color:#666;">Arquivadas</div>
+        <div style="flex:1;"></div>
+        <div style="padding:8px 12px;font-size:13px;color:#888;">Buscar...</div>
+      </div>
+      <div style="display:flex;min-height:200px;">
+        <div style="width:120px;background:#f7f7f8;padding:12px;font-size:11px;border-right:1px solid #e0e0e0;">
+          <div style="color:#4a4aff;font-weight:600;margin-bottom:8px;">Categorias</div>
+          <div style="padding:4px 0;">Pessoal</div>
+          <div style="padding:4px 0;">Trabalho</div>
+          <div style="padding:4px 0;">Estudos</div>
+          <div style="padding:4px 0;">Ideias</div>
+        </div>
+        <div style="flex:1;padding:16px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+            <div style="font-weight:600;font-size:14px;">Todas as notas</div>
+            <div style="background:#4a4aff;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;">+ Nova Nota</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="border:1px solid #e0e0e0;border-radius:6px;padding:12px;background:#fff;">
+              <div style="font-weight:600;font-size:13px;margin-bottom:4px;">Reunião semanal</div>
+              <div style="font-size:11px;color:#888;">Pauta do sprint review...</div>
+            </div>
+            <div style="border:1px solid #e0e0e0;border-radius:6px;padding:12px;background:#fff;">
+              <div style="font-weight:600;font-size:13px;margin-bottom:4px;">Lista de compras</div>
+              <div style="font-size:11px;color:#888;">Leite, pão, ovos...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">B — Tarefas dentro das notas</div>
+    <div class="mockup-body" style="padding:0;overflow:hidden;">
+      <div style="display:flex;border-bottom:1px solid #e0e0e0;background:#fff;">
+        <div style="padding:8px 16px;font-size:13px;color:#4a4aff;border-bottom:2px solid #4a4aff;background:#e8e8ff;">SP Notes</div>
+        <div style="flex:1;"></div>
+        <div style="padding:8px 12px;font-size:13px;color:#888;">Buscar...</div>
+      </div>
+      <div style="display:flex;min-height:200px;">
+        <div style="width:120px;background:#f7f7f8;padding:12px;font-size:11px;border-right:1px solid #e0e0e0;">
+          <div style="color:#4a4aff;font-weight:600;margin-bottom:8px;">Categorias</div>
+          <div style="padding:4px 0;">Pessoal</div>
+          <div style="padding:4px 0;">Trabalho</div>
+          <div style="padding:4px 0;">Estudos</div>
+          <div style="padding:4px 0;">Ideias</div>
+        </div>
+        <div style="flex:1;padding:16px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+            <div style="font-weight:600;font-size:14px;">Projeto X</div>
+            <div style="background:#4a4aff;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;">+ Nova Nota</div>
+          </div>
+          <div style="border:1px solid #e0e0e0;border-radius:6px;padding:14px;background:#fff;">
+            <div style="font-weight:600;font-size:13px;margin-bottom:6px;">Planejamento Sprint 12</div>
+            <div style="font-size:12px;color:#666;margin-bottom:10px;">Definir escopo e prioridades...</div>
+            <div style="border-top:1px solid #f0f0f0;padding-top:8px;">
+              <div style="font-size:11px;font-weight:600;color:#4a4aff;margin-bottom:6px;">TAREFAS</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 0;">
+                <span style="width:14px;height:14px;border:2px solid #ccc;border-radius:3px;display:inline-block;"></span>
+                Criar wireframes
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 0;">
+                <span style="width:14px;height:14px;border:2px solid #ccc;border-radius:3px;display:inline-block;"></span>
+                Revisar API
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 0;">
+                <span style="width:14px;height:14px;background:#4a4aff;border-radius:3px;display:inline-block;position:relative;">
+                  <span style="color:#fff;font-size:9px;position:absolute;top:-1px;left:2px;">✓</span>
+                </span>
+                <span style="text-decoration:line-through;color:#999;">Setup do repo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:16px;">
+  <div class="mockup-header">C — Seção independente na sidebar</div>
+  <div class="mockup-body" style="padding:0;overflow:hidden;">
+    <div style="display:flex;border-bottom:1px solid #e0e0e0;background:#fff;">
+      <div style="padding:8px 16px;font-size:13px;color:#4a4aff;border-bottom:2px solid #4a4aff;background:#e8e8ff;">SP Notes</div>
+      <div style="flex:1;"></div>
+      <div style="padding:8px 12px;font-size:13px;color:#888;">Buscar...</div>
+    </div>
+    <div style="display:flex;min-height:200px;">
+      <div style="width:140px;background:#f7f7f8;padding:12px;font-size:11px;border-right:1px solid #e0e0e0;">
+        <div style="color:#4a4aff;font-weight:600;margin-bottom:6px;">Notas</div>
+        <div style="padding:4px 0;">Pessoal</div>
+        <div style="padding:4px 0;">Trabalho</div>
+        <div style="padding:4px 0;">Estudos</div>
+        <div style="padding:4px 0;">Ideias</div>
+        <div style="border-top:1px solid #e0e0e0;margin-top:8px;padding-top:8px;color:#4a4aff;font-weight:600;margin-bottom:6px;">Tarefas</div>
+        <div style="padding:4px 0;color:#333;">Todas</div>
+        <div style="padding:4px 0;color:#333;">Hoje</div>
+        <div style="padding:4px 0;color:#333;">Esta semana</div>
+        <div style="border-top:1px solid #e0e0e0;margin-top:8px;padding-top:8px;">
+          <div style="padding:4px 0;color:#888;">Arquivadas</div>
+        </div>
+      </div>
+      <div style="flex:1;padding:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+          <div style="font-weight:600;font-size:14px;">Tarefas — Hoje</div>
+          <div style="background:#4a4aff;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;">+ Nova Tarefa</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:6px;background:#fff;">
+            <span style="width:18px;height:18px;border:2px solid #4a4aff;border-radius:4px;display:inline-block;flex-shrink:0;"></span>
+            <div style="flex:1;">
+              <div style="font-weight:500;font-size:13px;">Revisar pull request #42</div>
+              <div style="font-size:11px;color:#888;">Trabalho · Prazo: hoje</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:6px;background:#fff;">
+            <span style="width:18px;height:18px;border:2px solid #ccc;border-radius:4px;display:inline-block;flex-shrink:0;"></span>
+            <div style="flex:1;">
+              <div style="font-weight:500;font-size:13px;">Estudar capítulo 5</div>
+              <div style="font-size:11px;color:#888;">Estudos · Prazo: amanhã</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:6px;background:#fff;">
+            <span style="width:18px;height:18px;background:#4a4aff;border-radius:4px;display:inline-block;position:relative;flex-shrink:0;">
+              <span style="color:#fff;font-size:11px;position:absolute;top:0;left:3px;">✓</span>
+            </span>
+            <div style="flex:1;">
+              <div style="font-weight:500;font-size:13px;text-decoration:line-through;color:#999;">Comprar material de escritório</div>
+              <div style="font-size:11px;color:#888;">Pessoal · Concluída</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
